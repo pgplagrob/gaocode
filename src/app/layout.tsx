@@ -25,9 +25,25 @@ const instrument = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://gaocode.vercel.app"),
   title: "Weraphat Pankab — Full Stack Developer",
   description:
     "Portfolio of Weraphat Pankab, a full stack developer building web applications with Next.js, React, and TypeScript.",
+  openGraph: {
+    title: "Weraphat Pankab — Full Stack Developer",
+    description:
+      "Portfolio of Weraphat Pankab, a full stack developer building web applications with Next.js, React, and TypeScript.",
+    url: "https://gaocode.vercel.app",
+    siteName: "Weraphat Pankab",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Weraphat Pankab — Full Stack Developer",
+    description:
+      "Portfolio of Weraphat Pankab, a full stack developer building web applications with Next.js, React, and TypeScript.",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
