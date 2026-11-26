@@ -11,7 +11,7 @@ import {
 import Reveal from "@/components/Reveal";
 import MaskReveal from "@/components/MaskReveal";
 
-const toneClasses: Record<Project["statusTone"], string> = {
+const toneClasses: Record<NonNullable<Project["statusTone"]>, string> = {
   active: "bg-emerald-500/10 text-emerald-700 ring-emerald-500/20",
   demo: "bg-amber-500/10 text-amber-700 ring-amber-500/20",
   progress: "bg-sky-500/10 text-sky-700 ring-sky-500/20",
@@ -43,11 +43,13 @@ function ProjectRow({
           <span className="font-mono text-xs uppercase tracking-wider text-muted">
             {pick(project.category, locale)}
           </span>
-          <span
-            className={`rounded-full px-3 py-1 text-xs font-medium ring-1 ${toneClasses[project.statusTone]}`}
-          >
-            {pick(project.status, locale)}
-          </span>
+          {project.status && project.statusTone && (
+            <span
+              className={`rounded-full px-3 py-1 text-xs font-medium ring-1 ${toneClasses[project.statusTone]}`}
+            >
+              {pick(project.status, locale)}
+            </span>
+          )}
         </div>
       </div>
 

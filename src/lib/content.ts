@@ -14,8 +14,8 @@ export interface Project {
   tagline: L;
   description: L;
   highlights: L[];
-  status: L;
-  statusTone: "active" | "demo" | "progress";
+  status?: L;
+  statusTone?: "active" | "demo" | "progress";
   stack: string[];
 }
 
@@ -189,11 +189,6 @@ export const projects: Project[] = [
         th: "บันทึกและเปลี่ยน Template เมื่อรูปแบบของบริษัทเปลี่ยน",
       },
     ],
-    status: {
-      en: "~70–80% conversion accuracy — active development",
-      th: "แปลงข้อมูลได้ประมาณ 70–80% — พัฒนาต่อเนื่อง",
-    },
-    statusTone: "active",
     stack: [
       "Next.js 16",
       "React 19",

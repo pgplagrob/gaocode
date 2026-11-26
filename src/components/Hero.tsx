@@ -11,7 +11,7 @@ export default function Hero() {
   const { locale } = useLanguage();
 
   return (
-    <section id="top" className="px-6 pt-32 pb-16 sm:pt-40 sm:pb-24">
+    <section id="top" className="px-6 pt-24 pb-16 sm:pt-28 sm:pb-24">
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <div className="flex items-center justify-between gap-4">
