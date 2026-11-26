@@ -40,12 +40,12 @@ export default function Hero() {
         </MaskReveal>
 
         <Reveal delay={200}>
-          <p className="mt-3 text-sm font-medium uppercase tracking-[0.2em] text-muted">
+          <p className="mt-2 text-sm font-medium uppercase tracking-[0.2em] text-muted">
             {pick(hero.role, locale)}
           </p>
         </Reveal>
 
-        <div className="mt-12 grid gap-12 md:grid-cols-[1fr_auto] md:items-end">
+        <div className="mt-8 grid gap-12 md:grid-cols-[1fr_auto] md:items-end">
           <Reveal delay={300}>
             <p className="max-w-xl text-lg leading-relaxed text-muted">
               {pick(hero.intro, locale)}
