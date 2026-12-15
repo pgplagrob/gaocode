@@ -25,19 +25,15 @@ export default function Hero() {
           </div>
         </Reveal>
 
-        <MaskReveal delay={0.05} className="mt-8">
-          <h1 className="text-[clamp(3rem,13vw,10rem)] font-semibold leading-[1] tracking-[-0.03em]">
-            Weraphat
-            <br />
-            Pankab
-          </h1>
-        </MaskReveal>
+        <h1 className="mt-0.5 text-[clamp(3rem,13vw,10rem)] font-semibold leading-[1] tracking-[-0.03em]">
+          Weraphat
+          <br />
+          Pankab
+        </h1>
 
-        <MaskReveal delay={0.15} className="mt-8">
-          <p className="font-serif text-3xl italic text-muted sm:text-5xl">
-            {pick(hero.tagline, locale)}
-          </p>
-        </MaskReveal>
+        <p className="mt-0.5 font-serif text-3xl italic text-muted sm:text-5xl">
+          {pick(hero.tagline, locale)}
+        </p>
 
         <Reveal delay={200}>
           <p className="mt-2 text-sm font-medium uppercase tracking-[0.2em] text-muted">

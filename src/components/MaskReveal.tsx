@@ -29,6 +29,9 @@ export default function MaskReveal({
       return;
     }
 
+    const hasPassedStart =
+      outer.getBoundingClientRect().top <= window.innerHeight * 0.92;
+
     const ctx = gsap.context(() => {
       gsap.fromTo(
         inner,
@@ -38,11 +41,15 @@ export default function MaskReveal({
           duration: 1.1,
           delay,
           ease: "power4.out",
-          scrollTrigger: {
-            trigger: outer,
-            start: "top 92%",
-            once: true,
-          },
+          ...(hasPassedStart
+            ? {}
+            : {
+                scrollTrigger: {
+                  trigger: outer,
+                  start: "top 92%",
+                  once: true,
+                },
+              }),
         },
       );
     }, outer);
