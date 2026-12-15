@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useLanguage } from "@/lib/i18n";
 import { pick, hero } from "@/lib/content";
 import Reveal from "@/components/Reveal";
-import MaskReveal from "@/components/MaskReveal";
 import Parallax from "@/components/Parallax";
 
 export default function Hero() {
