@@ -31,7 +31,7 @@ export default function Contact() {
           </p>
         </Reveal>
 
-        <MaskReveal className="mt-6">
+        <MaskReveal className="mt-3">
           <h2 className="max-w-2xl text-4xl font-semibold leading-tight tracking-tight sm:text-6xl">
             {pick(contact.heading, locale)}
           </h2>
@@ -57,12 +57,8 @@ export default function Contact() {
               rel="noopener noreferrer"
               className="rounded-full border border-border px-7 py-3.5 text-sm font-medium transition-colors hover:border-foreground/40"
             >
-              {contact.githubLabel} ↗
+              {contact.githubLabel} 
             </a>
-            <span className="flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm text-muted">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              {pick(contact.status, locale)}
-            </span>
           </div>
         </Reveal>
 

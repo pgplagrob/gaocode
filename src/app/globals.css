@@ -50,11 +50,6 @@ body {
   transform: none;
 }
 
-/* Masked text reveal (GSAP-driven; hidden before JS to avoid flash) */
-.mask-inner {
-  transform: translateY(120%);
-}
-
 /* Marquee */
 @keyframes marquee {
   from {
