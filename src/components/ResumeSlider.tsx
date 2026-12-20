@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { animate } from "animejs";
 import { pick } from "@/lib/content";
 import { useLanguage } from "@/lib/i18n";
 
@@ -31,10 +32,29 @@ function hasMoved(event: PointerEvent<HTMLAnchorElement>, drag: Drag) {
 export default function ResumeSlider() {
   const { locale } = useLanguage();
   const drag = useRef<Drag | null>(null);
+  const shimmer = useRef<HTMLSpanElement>(null);
   const suppressClick = useRef(false);
   const [progress, setProgress] = useState(0);
   const [dragging, setDragging] = useState(false);
   const [opening, setOpening] = useState(false);
+  const idle = !dragging && !opening;
+
+  useEffect(() => {
+    const highlight = shimmer.current;
+    if (!idle || !highlight || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const animation = animate(highlight, {
+      translateX: ["-100%", "175%"],
+      ease: "inOutSine",
+      duration: 2200,
+      loop: 1,
+      loopDelay: 350,
+    });
+
+    return () => {
+      animation.revert();
+    };
+  }, [idle]);
 
   useEffect(() => {
     if (!opening) return;
@@ -98,9 +118,12 @@ export default function ResumeSlider() {
   }
 
   const displayProgress = opening ? 1 : progress;
-  const transition = dragging
+  const fillTransition = dragging
     ? ""
-    : "motion-safe:transition-all motion-safe:duration-200";
+    : "motion-safe:transition-[width] motion-safe:duration-300";
+  const thumbTransition = dragging
+    ? "motion-safe:transition-[scale] motion-safe:duration-150"
+    : "motion-safe:transition-[left,scale] motion-safe:duration-500 motion-safe:ease-[linear(0,0.27_10%,0.69_22%,0.96_35%,1.018_47%,1.009_58%,0.995_75%,1)]";
 
   return (
     <a
@@ -122,11 +145,19 @@ export default function ResumeSlider() {
         }
         setOpening(true);
       }}
-      className="relative flex h-11 w-full max-w-[260px] touch-pan-y cursor-grab items-center justify-center overflow-hidden rounded-full border border-border bg-[#f1ede7] text-sm font-medium text-muted select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground active:cursor-grabbing xl:h-[52px]"
+      className={`group relative flex h-11 w-full max-w-[260px] touch-pan-y cursor-grab items-center justify-center overflow-hidden rounded-full border border-border text-sm font-medium text-muted select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground active:cursor-grabbing xl:h-[52px] ${opening ? "bg-foreground" : "bg-[#f1ede7]"}`}
     >
+      {idle && (
+        <span
+          ref={shimmer}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 hidden w-3/5 bg-linear-to-r from-transparent via-white/75 to-transparent motion-safe:block"
+          style={{ transform: "translateX(-100%)" }}
+        />
+      )}
       <span
         aria-hidden="true"
-        className={`absolute inset-y-0 left-0 rounded-full ${opening ? "bg-foreground" : "bg-border"} ${transition}`}
+        className={`absolute inset-y-0 left-0 rounded-full ${opening ? "bg-foreground" : "bg-border"} ${fillTransition}`}
         style={{ width: `${displayProgress * 100}%` }}
       />
       <span
@@ -138,7 +169,7 @@ export default function ResumeSlider() {
       </span>
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute top-1/2 grid -translate-y-1/2 place-items-center rounded-full border border-border bg-card text-foreground shadow-sm ${transition}`}
+        className={`pointer-events-none absolute top-1/2 grid -translate-y-1/2 place-items-center rounded-full border border-border bg-card text-foreground shadow-sm motion-safe:group-active:scale-90 ${thumbTransition}`}
         style={{
           width: thumbWidth,
           height: thumbWidth,
