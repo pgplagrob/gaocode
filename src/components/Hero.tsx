@@ -5,6 +5,7 @@ import { useLanguage } from "@/lib/i18n";
 import { pick, hero } from "@/lib/content";
 import Reveal from "@/components/Reveal";
 import Parallax from "@/components/Parallax";
+import ResumeSlider from "@/components/ResumeSlider";
 
 export default function Hero() {
   const { locale } = useLanguage();
@@ -24,24 +25,26 @@ export default function Hero() {
           </div>
         </Reveal>
 
-        <h1 className="mt-0.5 text-[clamp(3rem,13vw,10rem)] font-semibold leading-[1] tracking-[-0.03em]">
-          Weraphat
-          <br />
-          Pankab
-        </h1>
+        <div className="grid gap-y-8 md:grid-cols-[minmax(0,1fr)_220px] md:gap-x-6 lg:gap-x-12 xl:grid-cols-[minmax(0,1fr)_300px]">
+          <div>
+            <h1 className="mt-0.5 text-[clamp(3rem,13vw,10rem)] font-semibold leading-[1] tracking-[-0.03em]">
+              Weraphat
+              <br />
+              Pankab
+            </h1>
 
-        <p className="mt-0.5 font-serif text-3xl italic text-muted sm:text-5xl">
-          {pick(hero.tagline, locale)}
-        </p>
+            <p className="mt-0.5 font-serif text-3xl italic text-muted sm:text-5xl">
+              {pick(hero.tagline, locale)}
+            </p>
 
-        <Reveal delay={200}>
-          <p className="mt-2 text-sm font-medium uppercase tracking-[0.2em] text-muted">
-            {pick(hero.role, locale)}
-          </p>
-        </Reveal>
+            <Reveal delay={200}>
+              <p className="mt-2 text-sm font-medium uppercase tracking-[0.2em] text-muted">
+                {pick(hero.role, locale)}
+              </p>
+            </Reveal>
+          </div>
 
-        <div className="mt-8 grid gap-12 md:grid-cols-[1fr_auto] md:items-end">
-          <Reveal delay={300}>
+          <Reveal delay={300} className="md:col-start-1 md:row-start-2">
             <p className="max-w-xl text-lg leading-relaxed text-muted">
               {pick(hero.intro, locale)}
             </p>
@@ -75,15 +78,20 @@ export default function Hero() {
             </div>
           </Reveal>
 
-          <Parallax amount={30} className="md:pb-2">
+          <Parallax
+            amount={30}
+            className="mt-4 flex w-[220px] max-w-full flex-col items-center gap-4 md:col-start-2 md:row-start-1 md:mt-0 md:translate-y-4 md:self-center xl:w-full"
+          >
             <Image
               src="/profile.jpg"
               alt="Weraphat Pankab"
-              width={220}
-              height={220}
+              width={300}
+              height={300}
+              sizes="(min-width: 80rem) 300px, 220px"
               priority
-              className="rounded-full object-cover ring-1 ring-border"
+              className="aspect-square w-full rounded-full object-cover ring-1 ring-border"
             />
+            <ResumeSlider />
           </Parallax>
         </div>
       </div>
