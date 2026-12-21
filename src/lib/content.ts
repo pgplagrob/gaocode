@@ -31,8 +31,8 @@ export const hero = {
   status: { en: "Open for work", th: "เปิดรับงาน" },
   role: { en: "Full Stack Developer", th: "Full Stack Developer" },
   tagline: {
-    en: "From interface to API.",
-    th: "ตั้งแต่หน้าตา UI ไปจนถึง API",
+    en: "Full Stack Developer",
+    th: "Full Stack Developer",
   },
   intro: {
     en: "I build clean, thoughtful web applications — from the interface to the API and the database.",

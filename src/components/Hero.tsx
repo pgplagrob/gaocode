@@ -18,10 +18,10 @@ export default function Hero() {
             <p className="font-mono text-xs uppercase tracking-wider text-muted">
               {pick(hero.meta, locale)}
             </p>
-            <span className="flex items-center gap-2 rounded-full border border-border px-3 py-1 text-xs text-muted">
+            {/* <span className="flex items-center gap-2 rounded-full border border-border px-3 py-1 text-xs text-muted">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
               {pick(hero.status, locale)}
-            </span>
+            </span> */}
           </div>
         </Reveal>
 
@@ -37,11 +37,11 @@ export default function Hero() {
               {pick(hero.tagline, locale)}
             </p>
 
-            <Reveal delay={200}>
+            {/* <Reveal delay={200}>
               <p className="mt-2 text-sm font-medium uppercase tracking-[0.2em] text-muted">
                 {pick(hero.role, locale)}
               </p>
-            </Reveal>
+            </Reveal> */}
           </div>
 
           <Reveal delay={300} className="md:col-start-1 md:row-start-2">
